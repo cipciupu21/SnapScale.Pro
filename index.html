@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapScale Pro — High-Resolution Screenshot Scaling for Chrome</title>
+  <meta name="description" content="Upgrade to SnapScale Pro for fast, high-resolution, privacy-first image and screenshot scaling directly inside Chrome." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle grid background glow for the hero */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    /* Smooth FAQ accordion panel transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.28s ease;
+      opacity: 0;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      max-height: 240px;
+      opacity: 1;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
+          <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+        </span>
+        <span>SnapScale <span class="text-indigo-400">Pro</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+        <a href="#features" class="transition hover:text-white">Features</a>
+        <a href="#how-it-works" class="transition hover:text-white">How it works</a>
+        <a href="#pricing" class="transition hover:text-white">Pricing</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <!-- DODO PAYMENTS CHECKOUT LINK: Replaced automatically via JS config below -->
+        <a href="#" data-dodo-checkout
+           class="rounded-xl bg-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 active:scale-[0.98]">
+          Get Pro
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-800 p-2 text-slate-300 transition hover:bg-slate-900 hover:text-white md:hidden">
+        <svg id="menuIconOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-950 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 text-sm font-medium text-slate-300">
+        <a href="#features" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Features</a>
+        <a href="#how-it-works" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">How it works</a>
+        <a href="#pricing" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Pricing</a>
+        <a href="#faq" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">FAQ</a>
+        <a href="#" data-dodo-checkout
+           class="mobile-link mt-2 rounded-xl bg-indigo-500 px-4 py-3 text-center font-semibold text-white transition hover:bg-indigo-400">
+          Get SnapScale Pro — Lifetime Access
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden border-b border-slate-800/60">
+      <!-- Background Grid & Radial Glow -->
+      <div class="bg-grid pointer-events-none absolute inset-0 opacity-60"></div>
+      <div class="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[120px]"></div>
+
+      <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
+        <!-- Badge -->
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+          SnapScale Pro • Chrome Extension
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Crisp, High-Res Scaling.<br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">
+            Right Inside Chrome.
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          Stop settling for blurry screenshots or slow web converters. SnapScale Pro delivers instant, high-resolution exports processed 100% locally in your browser.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <!-- =================================================================
+               DODO PAYMENTS CHECKOUT PLACEHOLDER:
+               Paste your Dodo Payments checkout URL in DODO_CHECKOUT_URL inside
+               the <script> tag at the bottom of this file (or replace href="#").
+               ================================================================= -->
+          <a href="#" data-dodo-checkout
+             class="w-full rounded-xl bg-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-indigo-500/25 transition hover:bg-indigo-400 active:scale-[0.98] sm:w-auto sm:text-base">
+            Get SnapScale Pro — Lifetime Access
+          </a>
+          <a href="#how-it-works"
+             class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 sm:w-auto sm:text-base">
+            How it works
+          </a>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-500">
+          One-time payment • Instant license key delivery • No subscriptions
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES GRID ==================== -->
+    <section id="features" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Built for speed, clarity, and privacy
+        </h2>
+        <p class="mt-3 text-slate-400">
+          Everything you need to scale and export razor-sharp visuals without leaving your tab.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        <!-- Card 1: Fast Workflow -->
+        <div class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-7 transition hover:border-indigo-500/40 hover:bg-slate-900">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 ring-1 ring-indigo-500/20">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Fast One-Click Workflow</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Trigger SnapScale straight from Chrome's toolbar. No uploading, no waiting in queues, and no tab-switching required.
+          </p>
+        </div>
+
+        <!-- Card 2: High-Resolution Output -->
+        <div class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-7 transition hover:border-indigo-500/40 hover:bg-slate-900">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 ring-1 ring-violet-500/20">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white">High-Resolution Output</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Unlock crisp, lossless PNG and high-scale export options engineered for presentations, design mocks, and social media.
+          </p>
+        </div>
+
+        <!-- Card 3: Local Privacy-First Processing -->
+        <div class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-7 transition hover:border-indigo-500/40 hover:bg-slate-900">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Local Privacy-First Processing</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Every image is processed strictly on your device. Your screenshots and files never touch an external server.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="border-y border-slate-800/60 bg-slate-900/30">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">How it works</h2>
+          <p class="mt-3 text-slate-400">Go from purchase to Pro exports in under a minute.</p>
+        </div>
+
+        <div class="mt-14 grid gap-8 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-sm font-bold text-indigo-300">1</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Install from Chrome Web Store</h3>
+            <p class="mt-2 text-sm text-slate-400">Add SnapScale to Chrome and pin it to your toolbar for instant access.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-sm font-bold text-indigo-300">2</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Unlock with your License Key</h3>
+            <p class="mt-2 text-sm text-slate-400">Complete checkout via Dodo Payments, grab your email license key, and paste it into the extension.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-sm font-bold text-indigo-300">3</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Scale & Export at Full Quality</h3>
+            <p class="mt-2 text-sm text-slate-400">Pick your resolution preset and save crystal-clear images instantly—no watermarks, no limits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section id="pricing" class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Simple, transparent pricing</h2>
+        <p class="mt-3 text-slate-400">Pay once, keep SnapScale Pro forever. Zero recurring fees.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        <!-- Free Plan -->
+        <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-8">
+          <div>
+            <h3 class="text-lg font-semibold text-white">Free</h3>
+            <p class="mt-1 text-sm text-slate-400">For quick everyday captures</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-white">$0</span>
+              <span class="text-sm text-slate-500">/ forever</span>
+            </div>
+          </div>
+
+          <ul class="mt-8 flex-1 space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Standard resolution scaling
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              100% local in-browser processing
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Basic PNG & JPEG export
+            </li>
+          </ul>
+
+          <a href="#how-it-works"
+             class="mt-8 block w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-center text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
+            Use Free Version
+          </a>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="relative flex flex-col rounded-2xl border border-indigo-500/60 bg-gradient-to-b from-indigo-500/10 to-slate-900/90 p-8 shadow-2xl shadow-indigo-500/10">
+          <span class="absolute -top-3 right-6 rounded-full bg-indigo-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            Lifetime Access
+          </span>
+
+          <div>
+            <h3 class="text-lg font-semibold text-white">SnapScale Pro</h3>
+            <p class="mt-1 text-sm text-indigo-200/80">Everything unlocked with one payment</p>
+            <div class="mt-6 flex items-baseline gap-2">
+              <!-- Update price text here to match your Dodo Payments product price -->
+              <span class="text-4xl font-extrabold text-white">$19</span>
+              <span class="text-sm text-slate-400">one-time</span>
+            </div>
+          </div>
+
+          <ul class="mt-8 flex-1 space-y-3 text-sm text-slate-200">
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              High-resolution & lossless scaling presets
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Unlimited exports, zero watermarks
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              100% local privacy-first processing
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Free future Chrome Web Store updates
+            </li>
+          </ul>
+
+          <!-- DODO PAYMENTS CHECKOUT BUTTON -->
+          <a href="#" data-dodo-checkout
+             class="mt-8 block w-full rounded-xl bg-indigo-500 px-4 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 active:scale-[0.98]">
+            Get SnapScale Pro — Lifetime Access
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ACCORDION ==================== -->
+    <section id="faq" class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Frequently asked questions</h2>
+        <p class="mt-3 text-slate-400">Quick answers before you upgrade.</p>
+      </div>
+
+      <div class="mt-12 space-y-3">
+        <!-- FAQ 1: License Key Delivery -->
+        <div class="faq-item rounded-2xl border border-slate-800 bg-slate-900/50" data-open="false">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-sm font-semibold text-white sm:text-base">How is my license key delivered?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-indigo-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm leading-relaxed text-slate-400">
+              Immediately after your Dodo Payments checkout completes, your unique license key is sent straight to your email address. Copy it into SnapScale inside Chrome to unlock all Pro features instantly.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Refund Policy -->
+        <div class="faq-item rounded-2xl border border-slate-800 bg-slate-900/50" data-open="false">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-sm font-semibold text-white sm:text-base">What is your refund policy?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-indigo-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm leading-relaxed text-slate-400">
+              If SnapScale Pro doesn't work as expected or you run into a technical issue we can't resolve, reach out to our support email within 14 days of purchase and we'll be happy to help with a refund.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Chrome Web Store Updates -->
+        <div class="faq-item rounded-2xl border border-slate-800 bg-slate-900/50" data-open="false">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-sm font-semibold text-white sm:text-base">Do I get future Chrome Web Store updates?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-indigo-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm leading-relaxed text-slate-400">
+              Yes. Your Lifetime Access license stays active across all future SnapScale updates released on the Chrome Web Store, with no extra fees or renewals.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Privacy -->
+        <div class="faq-item rounded-2xl border border-slate-800 bg-slate-900/50" data-open="false">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-sm font-semibold text-white sm:text-base">Are my images uploaded anywhere?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-indigo-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm leading-relaxed text-slate-400">
+              Never. All scaling and image export happens 100% locally in your browser using client-side APIs. Your screenshots never leave your computer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>© <span id="year"></span> SnapScale Pro. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#terms" class="transition hover:text-slate-300">Terms of Service</a>
+        <a href="#privacy" class="transition hover:text-slate-300">Privacy Policy</a>
+        <a href="mailto:support@yourdomain.com" class="transition hover:text-slate-300">support@yourdomain.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your live Dodo Payments checkout link below.
+    // Every button with data-dodo-checkout will automatically use this URL.
+    // =========================================================================
+    const DODO_CHECKOUT_URL = "#"; // e.g. "google.com"
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set current year in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Apply Dodo Payments checkout URL to all checkout buttons
+      document.querySelectorAll("[data-dodo-checkout]").forEach((btn) => {
+        btn.setAttribute("href", DODO_CHECKOUT_URL);
+        if (DODO_CHECKOUT_URL !== "#") {
+          btn.setAttribute("target", "_blank");
+          btn.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+
+      // Responsive Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIconOpen = document.getElementById("menuIconOpen");
+      const menuIconClose = document.getElementById("menuIconClose");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden", !isHidden);
+        menuIconOpen.classList.toggle("hidden", isHidden);
+        menuIconClose.classList.toggle("hidden", !isHidden);
+      });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuIconOpen.classList.remove("hidden");
+          menuIconClose.classList.add("hidden");
+        });
+      });
+
+      // FAQ Accordion Logic (opens one item at a time)
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector(".faq-trigger");
+        trigger.addEventListener("click", () => {
+          const isOpen = item.getAttribute("data-open") === "true";
+          faqItems.forEach((el) => el.setAttribute("data-open", "false"));
+          item.setAttribute("data-open", isOpen ? "false" : "true");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
